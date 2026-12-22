@@ -1,0 +1,28 @@
+{
+  "verifier": "z3-solver",
+  "project": "PactPi",
+  "invariants_proved": 4,
+  "proofs": [
+    {
+      "name": "exact_micro_pi_split_conservation",
+      "result": "UNSAT (PROVED)",
+      "counterexamples": 0
+    },
+    {
+      "name": "escrow_funding_conservation_bounds",
+      "result": "UNSAT (PROVED)",
+      "counterexamples": 0
+    },
+    {
+      "name": "dispute_freeze_zero_release_lock",
+      "result": "UNSAT (PROVED)",
+      "counterexamples": 0
+    },
+    {
+      "name": "refund_plus_release_never_exceeds_funded",
+      "result": "UNSAT (PROVED)",
+      "counterexamples": 0
+    }
+  ],
+  "status": "PROVED"
+}
