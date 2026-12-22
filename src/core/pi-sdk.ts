@@ -67,10 +67,21 @@ function randomHex(len: number): string {
     .slice(0, len);
 }
 
+function shouldCallBackendApi(): boolean {
+  if (typeof window === "undefined") return false;
+  if (detectPiBrowser()) return true;
+  const host = window.location.hostname;
+  return host === "localhost" || host === "127.0.0.1";
+}
+
 async function callServerOrSimulate(
   endpoint: string,
   body: Record<string, unknown>
 ): Promise<Record<string, unknown>> {
+  if (!shouldCallBackendApi()) {
+    // Static preview host (e.g., GitHub Pages) runs clean local simulation with zero HTTP 405 noise
+    return { ok: true, simulated: true, ...body };
+  }
   try {
     const res = await fetch(endpoint, {
       method: "POST",
@@ -81,7 +92,7 @@ async function callServerOrSimulate(
       return (await res.json()) as Record<string, unknown>;
     }
   } catch {
-    // Static preview host (e.g., GitHub Pages) has no backend proxy; fall back deterministically
+    // Local backend not running; fall back deterministically
   }
   return { ok: true, simulated: true, ...body };
 }

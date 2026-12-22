@@ -712,7 +712,7 @@ export default function App() {
             <div>
               <h2>Mathematical Formal Proof & Pi Next Readiness</h2>
               <div className="muted">
-                Every critical money-movement rule is verified with <strong>Z3 SMT</strong> (`UNSAT` = zero counterexamples in all integers) and randomized <strong>fast-check</strong> fuzzing.
+                Every critical money-movement rule is verified with <strong>Z3 SMT</strong> (<code>UNSAT</code> = zero counterexamples in all integers) and randomized <strong>fast-check</strong> fuzzing.
               </div>
             </div>
             <span className="badge mint">4 / 4 PROVED</span>
@@ -735,23 +735,23 @@ export default function App() {
             ))}
           </div>
 
-          <div className="row-card" style={{ marginBottom: 10 }}>
+          <div className="row-card" style={{ marginBottom: 10, flexWrap: "nowrap" }}>
             <div>
-              <strong>Pi SDK v2 Integration & Server Bridge (`server/index.ts`)</strong>
+              <strong>Pi SDK v2 Integration & Server Bridge (<code>server/index.ts</code>)</strong>
               <div className="muted">
-                Implements `Pi.init`, `Pi.authenticate` + `onIncompletePaymentFound`, `Pi.createPayment`, and `/api/pi/approve` · `/complete` · `/incomplete`. Add `PI_API_KEY` to `.env` to go live immediately.
+                Implements <code>Pi.init</code>, <code>Pi.authenticate</code> + <code>onIncompletePaymentFound</code>, <code>Pi.createPayment</code>, and <code>/api/pi/approve</code> · <code>/complete</code> · <code>/incomplete</code>. Add <code>PI_API_KEY</code> to <code>.env</code> to go live immediately.
               </div>
             </div>
-            <span className="badge gold">READY</span>
+            <span className="badge gold" style={{ flexShrink: 0 }}>READY</span>
           </div>
-          <div className="row-card">
+          <div className="row-card" style={{ flexWrap: "nowrap" }}>
             <div>
               <strong>Honest Environment Notice</strong>
               <div className="muted">
-                Desktop browser previews display <strong>SIMULATED TESTNET PREVIEW</strong> clearly. Inside Pi Browser with `PI_API_KEY`, PactPi switches automatically to real Pi Platform API v2 calls.
+                Desktop browser previews display <strong>SIMULATED TESTNET PREVIEW</strong> clearly. Inside Pi Browser with <code>PI_API_KEY</code>, PactPi switches automatically to real Pi Platform API v2 calls.
               </div>
             </div>
-            <span className="badge violet">VERIFIED</span>
+            <span className="badge violet" style={{ flexShrink: 0 }}>VERIFIED</span>
           </div>
         </div>
       )}
